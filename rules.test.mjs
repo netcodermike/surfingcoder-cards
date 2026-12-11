@@ -41,3 +41,14 @@ test('Drawing a playable card leaves it for the player to play', () => {
   assert.equal(game.drawn,true)
   assert.equal(drawEights(game),false)
 })
+
+test('drawing a card that cannot play reports both the draw and the computer move', () => {
+  const game = newEights(() => .5)
+  game.discard = [{rank:5,suit:'clubs'}]
+  game.suit = 'clubs'
+  game.player = [{rank:6,suit:'spades'}]
+  game.computer = [{rank:6,suit:'clubs'},{rank:7,suit:'clubs'}]
+  game.stock = [{rank:3,suit:'hearts'}]
+  assert.ok(drawEights(game))
+  assert.match(game.message, /You drew 3 of hearts.*Computer played 6 of clubs/)
+})

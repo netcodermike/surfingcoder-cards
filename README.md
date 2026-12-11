@@ -14,3 +14,5 @@ Play Surf Solitaire solo or face the computer in Gnarly Eights. Both games featu
 ## Run locally
 
 From this directory, start a static server with `python -m http.server 8000 --bind 127.0.0.1` and visit [localhost:8000](http://127.0.0.1:8000/). Run `node --test rules.test.mjs` to check the game rules.
+
+In Surf Solitaire, **Undo** restores the previous table after a play or a stock draw. Switching games preserves the table’s undo history, while a new deal clears it. Gnarly Eights describes your unsuccessful draw before reporting the computer’s response.
